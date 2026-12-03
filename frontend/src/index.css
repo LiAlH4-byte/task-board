@@ -1,0 +1,123 @@
+/* ============================================================================
+   TaskBoard styles
+   Design tokens and base styles are GIVEN — they teach nothing and getting the
+   colours right by hand is tedious. The LAYOUT is yours: Exercises 4.1 and 4.2.
+   ========================================================================== */
+
+:root {
+  --topbar-height: 64px;
+  --column-bg: #f4f5f7;
+  --card-bg: #ffffff;
+  --border: #d8dce3;
+  --text: #1a1d21;
+  --text-muted: #6b7280;
+  --radius: 8px;
+  --gap: 1rem;
+
+  /* priority badges */
+  --low-bg: #c7e6c7;     --low-border: #82b366;
+  --med-bg: #ffe6a7;     --med-border: #d6b656;
+  --high-bg: #f8cecc;    --high-border: #b85450;
+  --overdue: #b85450;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+/* --- the TODO placeholder, given ---------------------------------------- */
+.todo {
+  margin: var(--gap);
+  padding: 0.75rem 1rem;
+  border: 1px dashed #b85450;
+  border-radius: var(--radius);
+  background: #fdf3f2;
+  color: #7a2e2b;
+}
+.todo strong { display: block; }
+.todo p { margin: 0.25rem 0 0; font-size: 13px; }
+
+/* ==========================================================================
+   Exercise 4.1 — the board layout
+   Three equal columns filling the viewport below a fixed top bar. Each column
+   scrolls INDEPENDENTLY; the page itself must never scroll horizontally.
+   ========================================================================== */
+
+.topbar {
+  /* TODO 4.1: fixed height (--topbar-height), app name left, controls right */
+}
+
+.board {
+  /* TODO 4.1: three equal columns, --gap between them, filling the height
+     below the top bar. A grid with repeat(3, 1fr) is the short way. */
+}
+
+.column {
+  /* TODO 4.1: a vertical flex container on --column-bg with --radius.
+     The scroll trick: this needs `min-height: 0` or its child won't scroll. */
+}
+
+.column__header {
+  /* TODO 4.1: column name on the left, a count badge on the right */
+}
+
+.column__cards {
+  /* TODO 4.1: THIS is the part that scrolls (overflow-y: auto).
+     It also needs to flex and to have min-height: 0. */
+}
+
+.column__add {
+  /* TODO 4.1: the dashed "+ Add task" target at the foot of the column */
+}
+
+/* ==========================================================================
+   Exercise 4.2 — card anatomy
+   Title, description snippet, priority badge, due chip, tag pills.
+   ========================================================================== */
+
+.card {
+  /* TODO 4.2: --card-bg, 1px --border, --radius, a little padding */
+}
+
+.card__title {
+  /* TODO 4.2: bold, ONE line, ellipsis past the width of the card.
+     Three properties do this together. */
+}
+
+.card__snippet {
+  /* TODO 4.2: one line, --text-muted, also truncated */
+}
+
+.card--muted {
+  /* TODO 4.2: the Completed column. Grey the text, desaturate the badges. */
+}
+
+.badge { /* TODO 4.2: the pill shape shared by all three priorities */ }
+.badge--low    { /* TODO 4.2: --low-bg / --low-border */ }
+.badge--medium { /* TODO 4.2 */ }
+.badge--high   { /* TODO 4.2 */ }
+
+.chip { /* TODO 4.2: the due-date chip — outlined, not filled */ }
+.chip--overdue { /* TODO 4.2: --overdue, for a past date on a not-done task */ }
+
+.pill { /* TODO 4.2: tag pills. The background comes from the tag's own colour,
+           set inline in JSX — so style everything EXCEPT background here. */ }
+
+/* ==========================================================================
+   Exercise 5c.1 — the modal
+   ========================================================================== */
+
+.backdrop {
+  /* TODO 5c.1: fixed, covers the viewport, dims what's behind, centres the
+     modal. This is also the click target that closes it. */
+}
+
+.modal {
+  /* TODO 5c.1: white panel, --radius, a max-width around 560px, and it must
+     scroll internally if it's taller than the viewport. */
+}
