@@ -6,27 +6,45 @@
  * boundary buys you nothing but a mapping layer to maintain.
  */
 
-// TODO 3.1: a union of the three column values, exactly as the API sends them.
-export type TaskStatus = string;
+// The three columns. Fixed by the product — not user-configurable.
+// These strings are exactly what the API sends and accepts.
+export type TaskStatus = 'todo' | 'in_progress' | 'done';
 
-// TODO 3.1: a union of the three priority values.
-export type TaskPriority = string;
+export type TaskPriority = 'low' | 'medium' | 'high';
 
 export interface Tag {
-  // TODO 3.1: id, name, colour
+  id: number;
+  name: string;
+  colour: string; // hex, e.g. '#6c8ebf'
 }
 
 export interface Task {
-  // TODO 3.1: every field from the task object in 99-reference.md.
-  // Think about which are nullable and which are always present.
+  id: number;
+  title: string;
+  description: string | null;
+  status: TaskStatus;
+  priority: TaskPriority;
+  due_date: string | null;    // 'YYYY-MM-DD'
+  position: number;           // order within its column, 0-based
+  created_at: string;         // ISO-8601 'YYYY-MM-DDTHH:MM:SSZ'
+  updated_at: string;
+  completed_at: string | null;
+  tags: Tag[];
 }
 
-// TODO 3.1: what the client may send when CREATING a task.
-// Which fields does the server own and therefore refuse from the browser?
-export interface NewTask {}
+// What the client is allowed to send when creating a task.
+// id, position, user_id, and the timestamps are set by the server
+// and never accepted from the browser.
+export interface NewTask {
+  title: string;
+  description?: string;
+  status?: TaskStatus;
+  priority?: TaskPriority;
+  due_date?: string | null;
+}
 
-// TODO 3.1: editing sends any subset of the editable fields. One line.
-export type TaskPatch = NewTask;
+// Editing sends any subset of the editable fields.
+export type TaskPatch = Partial<NewTask>;
 
 export interface TaskFilters {
   q?: string;
