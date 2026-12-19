@@ -21,34 +21,47 @@
  * @returns {Array} a NEW array; `tasks` must not be mutated
  */
 export function moveCard(tasks, taskId, toStatus, toPosition) {
+  // TODO 2.1
+  //  1. find the card being moved (throw if the id doesn't exist)
   const moving = tasks.find((t) => t.id === taskId);
-  if (!moving) {
-    throw new Error(`Unknown task id: ${taskId}`);
+  if (!moving) throw new Error('No task ${taskId}');
+
+
+
+  //  2. take it out of the list
+  const fromStatus = moving.status
+  const others = tasks.filter((t) => t.id !== taskId)
+
+
+  const renumber = (status, insertAt) => {
+    const column = others
+      .filter((t) => t.status === status)
+      .sort((a, b) => a.position - b.position);
+  if (insertAt !== null) {
+    const clamped = Math.max(0, Math.min(insertAt, column.length));
+    column.splice(clamped, 0, { ...moving, status });
   }
-
-  const fromStatus = moving.status;
-  const rest = tasks.filter((t) => t.id !== taskId);
-  const others = rest.filter(
-    (t) => t.status !== fromStatus && t.status !== toStatus
-  );
-
-  const dest = rest
-    .filter((t) => t.status === toStatus)
-    .sort((a, b) => a.position - b.position);
-
-  const clampedPos = Math.max(0, Math.min(toPosition, dest.length));
-  dest.splice(clampedPos, 0, { ...moving, status: toStatus });
-
-  const rebuiltDest = dest.map((t, index) => ({ ...t, position: index }));
-
+  return column.map((t, i) => ({ ...t, position: i }));
+};
+   
   if (fromStatus === toStatus) {
-    return [...others, ...rebuiltDest];
+    const untouched = others.filter((t) => t.status !== toStatus);
+    return [...untouched.map((t) => ({ ...t })), ...renumber(toStatus, toPosition)];
   }
 
-  const rebuiltSource = rest
-    .filter((t) => t.status === fromStatus)
-    .sort((a, b) => a.position - b.position)
-    .map((t, index) => ({ ...t, position: index }));
-
-  return [...others, ...rebuiltSource, ...rebuiltDest];
+  const untouched = others.filter(
+    (t) => t.status !== fromStatus && t.status !== toStatus,
+  );
+  return [
+    ...untouched.map((t) => ({ ...t })),
+    ...renumber(fromStatus, null),      // close the gap left behind
+    ...renumber(toStatus, toPosition),  // open a slot at the target
+  ];
 }
+  
+
+  //  5. return every task — the two rebuilt columns plus the untouched one
+  //
+  // Careful: moving within a single column is the same operation, but steps
+  // 3 and 4 act on the same column. Handle that case without double-counting.
+  
