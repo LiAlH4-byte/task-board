@@ -49,29 +49,72 @@ body {
    ========================================================================== */
 
 .topbar {
-  /* TODO 4.1: fixed height (--topbar-height), app name left, controls right */
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 0 var(--gap);
+  border-bottom: 1px solid var(--border);
+  background: #fff;
 }
 
 .board {
-  /* TODO 4.1: three equal columns, --gap between them, filling the height
-     below the top bar. A grid with repeat(3, 1fr) is the short way. */
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-gap: var(--gap);
+  height: calc(100vh - var(--topbar-height));
+  padding: var(--gap);
 }
 
 .column {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  min-height: 0;
+  background: var(--column-bg);
+  padding: 0.5rem;
+  gap: 0.5rem;
   /* TODO 4.1: a vertical flex container on --column-bg with --radius.
      The scroll trick: this needs `min-height: 0` or its child won't scroll. */
 }
 
 .column__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 0 0 auto;
   /* TODO 4.1: column name on the left, a count badge on the right */
 }
 
 .column__cards {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+  gap: 0.5rem;
   /* TODO 4.1: THIS is the part that scrolls (overflow-y: auto).
      It also needs to flex and to have min-height: 0. */
 }
 
+.column__count {
+  display: inline-block;
+  min-width: 1.5rem;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.25rem 0.5rem;
+  font-size: 12px;
+}
+
 .column__add {
+  flex: 0 0 auto;
+  border: dashed 1px var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: center;
+  padding: 0.5rem;
   /* TODO 4.1: the dashed "+ Add task" target at the foot of the column */
 }
 
@@ -81,6 +124,10 @@ body {
    ========================================================================== */
 
 .card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.25rem 0.5rem;
   /* TODO 4.2: --card-bg, 1px --border, --radius, a little padding */
 }
 
